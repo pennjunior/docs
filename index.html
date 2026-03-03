@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexWeave Documentation</title>
+    <link rel="stylesheet" href="assets/css/docs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <img src="assets/images/FullLogo_Transparent.png" alt="ApexWeave" class="logo">
+            </div>
+            <div class="nav-links">
+                <a href="https://apexweave.com/index.php?rp=/store/premium-deployment" class="btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="docs-container">
+        <!-- Fixed Sidebar Menu -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search docs..." id="searchInput">
+                </div>
+
+                <nav class="sidebar-nav">
+                    <!-- Getting Started -->
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">Getting Started</h3>
+                        <a href="#introduction" class="nav-link">
+                            <i class="fas fa-home"></i> Introduction
+                        </a>
+                        <a href="#quick-start" class="nav-link">
+                            <i class="fas fa-rocket"></i> Quick Start
+                        </a>
+                    </div>
+
+                    <!-- CLI -->
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">CLI</h3>
+                        <a href="#cli-installation" class="nav-link">
+                            <i class="fas fa-download"></i> Installation
+                        </a>
+                        <a href="#cli-authentication" class="nav-link">
+                            <i class="fas fa-key"></i> Authentication
+                        </a>
+                        <a href="#cli-commands" class="nav-link">
+                            <i class="fas fa-terminal"></i> Commands
+                        </a>
+                    </div>
+
+                    <!-- Git Deployment -->
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">Git Deployment</h3>
+                        <a href="#git-setup" class="nav-link">
+                            <i class="fab fa-git-alt"></i> Setup
+                        </a>
+                        <a href="#git-deployment" class="nav-link">
+                            <i class="fas fa-code-branch"></i> Deploy with Git
+                        </a>
+                        <a href="#git-webhooks" class="nav-link">
+                            <i class="fas fa-sync-alt"></i> Auto-Deploy
+                        </a>
+                    </div>
+
+                    <!-- Databases -->
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">Databases</h3>
+                        <a href="#db-overview" class="nav-link">
+                            <i class="fas fa-database"></i> Overview
+                        </a>
+                        <a href="#db-mysql" class="nav-link">
+                            <i class="fas fa-server"></i> MySQL
+                        </a>
+                        <a href="#db-postgresql" class="nav-link">
+                            <i class="fas fa-elephant"></i> PostgreSQL
+                        </a>
+                        <a href="#db-mongodb" class="nav-link">
+                            <i class="fas fa-leaf"></i> MongoDB
+                        </a>
+                        <a href="#db-redis" class="nav-link">
+                            <i class="fas fa-bolt"></i> Redis
+                        </a>
+                    </div>
+
+                    <!-- WordPress -->
+                    <div class="nav-section">
+                        <h3 class="nav-section-title">WordPress</h3>
+                        <a href="#wp-installation" class="nav-link">
+                            <i class="fab fa-wordpress"></i> Installation
+                        </a>
+                        <a href="#wp-configuration" class="nav-link">
+                            <i class="fas fa-cog"></i> Configuration
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content (All Sections in One Page) -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                
+                <!-- ============================================ -->
+                <!-- INTRODUCTION SECTION -->
+                <!-- ============================================ -->
+                <section id="introduction" class="doc-section">
+                    <h1>Welcome to ApexWeave</h1>
+                    <p class="lead">Deploy applications, databases, and WordPress sites in seconds</p>
+
+                    <div class="quick-links">
+                        <a href="#cli-installation" class="quick-link">
+                            <div class="quick-link-icon">
+                                <i class="fas fa-terminal"></i>
+                            </div>
+                            <h3>Install CLI</h3>
+                            <p>Get started with the ApexWeave command-line tool</p>
+                        </a>
+
+                        <a href="#git-deployment" class="quick-link">
+                            <div class="quick-link-icon">
+                                <i class="fab fa-git-alt"></i>
+                            </div>
+                            <h3>Deploy with Git</h3>
+                            <p>Push code and deploy automatically</p>
+                        </a>
+
+                        <a href="#db-mysql" class="quick-link">
+                            <div class="quick-link-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Create Database</h3>
+                            <p>Set up MySQL, PostgreSQL, and more</p>
+                        </a>
+
+                        <a href="#wp-installation" class="quick-link">
+                            <div class="quick-link-icon">
+                                <i class="fab fa-wordpress"></i>
+                            </div>
+                            <h3>Install WordPress</h3>
+                            <p>Launch WordPress in minutes</p>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- QUICK START SECTION -->
+                <!-- ============================================ -->
+                <section id="quick-start" class="doc-section">
+                    <h2>Quick Start</h2>
+                    <p>Get up and running in 3 steps:</p>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>1. Install CLI</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">curl -fsSL https://apexweave.com/tools/install | bash</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>2. Login</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">apexweave login</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>3. Deploy</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">git push origin main
+apexweave deploy myapp.com --follow</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- CLI INSTALLATION SECTION -->
+                <!-- ============================================ -->
+                <section id="cli-installation" class="doc-section">
+                    <h2>CLI Installation</h2>
+                    <p>Install the ApexWeave command-line tool to manage your applications from your terminal.</p>
+
+                    <h3>One-Line Installation</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Install</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">curl -fsSL https://apexweave.com/tools/install | bash</code></pre>
+                    </div>
+
+                    <h3>Verify Installation</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Check Version</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">apexweave version</code></pre>
+                    </div>
+
+                    <h3>Update CLI</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Update</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">apexweave update</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- CLI AUTHENTICATION SECTION -->
+                <!-- ============================================ -->
+                <section id="cli-authentication" class="doc-section">
+                    <h2>CLI Authentication</h2>
+                    <p>Login with your ApexWeave account credentials.</p>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Login</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">apexweave login</code></pre>
+                    </div>
+
+                    <p>You'll be prompted for:</p>
+                    <ul>
+                        <li><strong>Email:</strong> Your apexweave client area email</li>
+                        <li><strong>Password:</strong> Your apexweave client area password</li>
+                    </ul>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Note:</strong> Your credentials are stored securely in <code>~/.apexweave/credentials</code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- CLI COMMANDS SECTION -->
+                <!-- ============================================ -->
+                <section id="cli-commands" class="doc-section">
+                    <h2>CLI Commands</h2>
+                    
+                    <div class="command-card">
+                        <h3><code>apexweave apps</code></h3>
+                        <p>List all your applications</p>
+                        <div class="code-example">
+                            <pre><code class="language-bash">apexweave apps</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="command-card">
+                        <h3><code>apexweave run</code></h3>
+                        <p>Execute a command in your application container(ex. from a rails app)</p>
+                        <div class="code-example">
+                            <pre><code class="language-bash"># Rails
+apexweave run "rails db:migrate" --app myapp.com
+
+# Node.js
+apexweave run "npm install" --app myapp.com
+
+# Python
+apexweave run "python manage.py migrate" --app myapp.com</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="command-card">
+                        <h3><code>apexweave deploy</code></h3>
+                        <p>Monitor deployment with live logs</p>
+                        <div class="code-example">
+                            <pre><code class="language-bash">apexweave deploy myapp.com --follow</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="command-card">
+                        <h3><code>apexweave logs</code></h3>
+                        <p>View application logs</p>
+                        <div class="code-example">
+                            <pre><code class="language-bash"># Last 100 lines
+apexweave logs myapp.com
+
+# Stream live
+apexweave logs myapp.com --follow</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- GIT SETUP SECTION -->
+                <!-- ============================================ -->
+                <section id="git-setup" class="doc-section">
+                    <h2>Git Setup</h2>
+                    <p>Each application gets a private Git repository. Get your credentials from the client area.</p>
+
+                    <h3>Get Credentials</h3>
+                    <ol class="step-list">
+                        <li>
+                            <strong>Login to Client Area</strong>
+                            <p><a href="https://apexweave.com/clientarea.php">https://apexweave.com/clientarea.php</a></p>
+                        </li>
+                        <li>
+                            <strong>Select Your Service</strong>
+                            <p>Click on your application</p>
+                        </li>
+                        <li>
+                            <strong>Find Git Credentials</strong>
+                            <p>Look for "🔑 Git Access" section</p>
+                        </li>
+                    </ol>
+
+                    <h3>Clone Repository (HTTPS)</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Clone</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">git clone https://git.apexweaveapp.com/username/your-app.git
+
+# Enter your email and password when prompted</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- GIT DEPLOYMENT SECTION -->
+                <!-- ============================================ -->
+                <section id="git-deployment" class="doc-section">
+                    <h2>Deploy with Git</h2>
+                    <p>Push to main branch to automatically deploy your application.</p>
+
+                    <div class="workflow-diagram">
+                        <div class="workflow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Code</h3>
+                                <p>Make changes</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Commit</h3>
+                                <p>Save changes</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Push</h3>
+                                <p>Deploy!</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Live</h3>
+                                <p>It's deployed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Deployment Workflow</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash"># Make changes
+echo "New feature" >> app.js
+
+# Commit
+git add .
+git commit -m "Add new feature"
+
+# Push (triggers deployment!)
+git push origin main
+
+# Watch deployment (optional)
+apexweave deploy myapp.com --follow</code></pre>
+                    </div>
+
+
+                    <div>
+                        <h1>Likewise, add it as a Git remote</h1>
+                    </div>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Option 2: Add a Git remote</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                        </div>
+                        <pre><code class="language-bash">
+# Check the current remote
+git remote -v
+
+# Add ApexWeave as new remote
+git remote add apexweave https://your-repo-url.git
+
+# Verify the new remote
+git remote -v
+
+# Push your code to ApexWeave
+git push apexweave main
+                        </code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- GIT WEBHOOKS SECTION -->
+                <!-- ============================================ -->
+                <section id="git-webhooks" class="doc-section">
+                    <h2>Auto-Deploy Webhooks</h2>
+                    <p>Webhooks are configured automatically! Every push to <code>main</code> triggers a deployment.</p>
+
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Automatic:</strong> Webhooks are set up during provisioning. No configuration needed!
+                        </div>
+                    </div>
+
+                    <h3>How It Works</h3>
+                    <ol>
+                        <li>You push code to Git</li>
+                        <li>Git webhook notifies ApexWeave</li>
+                        <li>Deployment starts automatically</li>
+                        <li>Your app updates</li>
+                    </ol>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- DATABASE OVERVIEW SECTION -->
+                <!-- ============================================ -->
+                <section id="db-overview" class="doc-section">
+                    <h2>Databases Overview</h2>
+                    <p>ApexWeave offers managed databases that work with your applications or as standalone services.</p>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-server"></i>
+                            <h3>MySQL</h3>
+                            <p>Popular relational database</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-elephant"></i>
+                            <h3>PostgreSQL</h3>
+                            <p>Advanced SQL database</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-leaf"></i>
+                            <h3>MongoDB</h3>
+                            <p>NoSQL document database</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Redis</h3>
+                            <p>In-memory data store</p>
+                        </div>
+                    </div>
+                    <h3>General DB connection</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Define the database connection variable in your .env file.</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">DATABASE_URL = dbtype://username:password@dns.apexweaveapp.com:27017/database</code></pre>
+                    </div>
+                    
+
+                    <h3>Use Cases</h3>
+                    <ul>
+                        <li><strong>Application Database:</strong> Connect to your deployed apps</li>
+                        <li><strong>Standalone Database:</strong> Use independently from any computer</li>
+                        <li><strong>Development:</strong> Test locally, deploy to production</li>
+                        <li><strong>Data Storage:</strong> Store structured or unstructured data</li>
+                    </ul>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- MYSQL SECTION -->
+                <!-- ============================================ -->
+                <section id="db-mysql" class="doc-section">
+                    <h2>MySQL Database</h2>
+                    
+                    <h3>Get Connection Details</h3>
+                    <p>Find your MySQL credentials in the client area:</p>
+                    <ol>
+                        <li>Login to <a href="https://apexweave.com/clientarea.php">Client Area</a></li>
+                        <li>Select your MySQL service</li>
+                        <li>View connection details (host, port, username, password, database name)</li>
+                    </ol>
+
+                    <h3>Connect from Your App</h3>
+                    
+                    <h4>Node.js</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MySQL Connection (Node.js)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const mysql = require('mysql2');
+
+const connection = mysql.createConnection({
+  host: 'dns.apexweaveapp.com',
+  port: 3306,
+  user: 'your_username',
+  password: 'your_password',
+  database: 'your_database'
+});
+
+connection.connect();</code></pre>
+                    </div>
+
+                    <h4>Python</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MySQL Connection (Python)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-python">import mysql.connector
+
+conn = mysql.connector.connect(
+    host='dns.apexweaveapp.com',
+    port=3306,
+    user='your_username',
+    password='your_password',
+    database='your_database'
+)</code></pre>
+                    </div>
+
+                    <h4>PHP</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MySQL Connection (PHP)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-php">$pdo = new PDO(
+    'mysql:host=dns.apexweaveapp.com;port=3306;dbname=your_database',
+    'your_username',
+    'your_password'
+);</code></pre>
+                    </div>
+
+                    <h3>Connect from Your Computer</h3>
+                    
+                    <h4>MySQL Workbench (GUI)</h4>
+                    <ol>
+                        <li>Download <a href="https://dev.mysql.com/downloads/workbench/" target="_blank">MySQL Workbench</a></li>
+                        <li>Create new connection with your credentials</li>
+                        <li>Test connection and save</li>
+                    </ol>
+
+                    <h4>Command Line</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Connect via Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">mysql -h dns.apexweaveapp.com -P 3306 -u your_username -p</code></pre>
+                    </div>
+
+                    <h3>Connection String</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MySQL URL</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">mysql://username:password@host:port/database</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- POSTGRESQL SECTION -->
+                <!-- ============================================ -->
+                <section id="db-postgresql" class="doc-section">
+                    <h2>PostgreSQL Database</h2>
+                    
+                    <h3>Connect from Your App</h3>
+                    
+                    <h4>Node.js</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>PostgreSQL Connection (Node.js)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const { Client } = require('pg');
+
+const client = new Client({
+  host: 'dns.apexweaveapp.com',
+  port: 5432,
+  user: 'your_username',
+  password: 'your_password',
+  database: 'your_database'
+});
+
+await client.connect();</code></pre>
+                    </div>
+
+                    <h4>Python</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>PostgreSQL Connection (Python)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-python">import psycopg2
+
+conn = psycopg2.connect(
+    host='dns.apexweaveapp.com',
+    port=5432,
+    user='your_username',
+    password='your_password',
+    database='your_database'
+)</code></pre>
+                    </div>
+
+                    <h3>Connect from Your Computer</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>psql Command Line</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">psql -h dns.apexweaveapp.com -p 5432 -U your_username -d your_database</code></pre>
+                    </div>
+
+                    <h3>Connection String</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>PostgreSQL URL</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">postgresql://username:password@host:port/database</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- MONGODB SECTION -->
+                <!-- ============================================ -->
+                <section id="db-mongodb" class="doc-section">
+                    <h2>MongoDB Database</h2>
+                    
+                    <h3>Connect from Your App</h3>
+                    
+                    <h4>Node.js</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MongoDB Connection (Node.js)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const { MongoClient } = require('mongodb');
+
+const uri = 'mongodb://username:password@host:27017/database';
+const client = new MongoClient(uri);
+
+await client.connect();</code></pre>
+                    </div>
+
+                    <h4>Python</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MongoDB Connection (Python)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-python">from pymongo import MongoClient
+
+client = MongoClient('mongodb://username:password@host:27017/')
+db = client['your_database']</code></pre>
+                    </div>
+
+                    <h3>Connect from Your Computer</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MongoDB Compass or mongosh</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">mongosh "mongodb://username:password@host:27017/database"</code></pre>
+                    </div>
+
+                    <h3>Connection String</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>MongoDB URL</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">mongodb://username:password@host:27017/database</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- REDIS SECTION -->
+                <!-- ============================================ -->
+                <section id="db-redis" class="doc-section">
+                    <h2>Redis Database</h2>
+                    
+                    <h3>Connect from Your App</h3>
+                    
+                    <h4>Node.js</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Redis Connection (Node.js)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const redis = require('redis');
+
+const client = redis.createClient({
+  host: 'dns.apexweaveapp.com',
+  port: 6379,
+  password: 'your_password'
+});
+
+await client.connect();</code></pre>
+                    </div>
+
+                    <h4>Python</h4>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Redis Connection (Python)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-python">import redis
+
+r = redis.Redis(
+    host='dns.apexweaveapp.com',
+    port=6379,
+    password='your_password'
+)</code></pre>
+                    </div>
+
+                    <h3>Connect from Your Computer</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>redis-cli</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">redis-cli -h dns.apexweaveapp.com -p 6379 -a your_password</code></pre>
+                    </div>
+
+                    <h3>Connection String</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Redis URL</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">redis://:password@host:6379</code></pre>
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- WORDPRESS INSTALLATION SECTION -->
+                <!-- ============================================ -->
+                <section id="wp-installation" class="doc-section">
+                    <h2>WordPress Installation</h2>
+                    <p>Order WordPress hosting from ApexWeave and get a fully configured WordPress site.</p>
+
+                    <h3>Access Your WordPress</h3>
+                    <ol class="step-list">
+                        <li>
+                            <strong>Get Your Admin URL</strong>
+                            <p>Find in client area: <code>https://yoursite.com/wp-admin</code></p>
+                        </li>
+                        <li>
+                            <strong>Get Admin Credentials</strong>
+                            <p>Username and password are in your client area</p>
+                        </li>
+                        <li>
+                            <strong>Login</strong>
+                            <p>Visit the admin URL and login with your credentials</p>
+                        </li>
+                    </ol>
+
+                    <h3>What's Included</h3>
+                    <ul>
+                        <li>✅ Latest WordPress version</li>
+                        <li>✅ MySQL database (auto-configured)</li>
+                        <li>✅ SSL certificate</li>
+                        <li>✅ Automatic updates</li>
+                        <li>✅ Daily backups</li>
+                    </ul>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- WORDPRESS CLI COMMANDS -->
+                <!-- ============================================ -->
+            <div>
+                <section id="wp-cli" class="wp-commands">
+                    <h2>Steps to fully reinstall WordPress</h2>
+                    <p>In your computer terminal run this command <strong>(If you already installed and logged in, SKIP TO STEP 3)<strong></strong></p> 
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>STEP 1. Install CLI</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">curl -fsSL https://apexweave.com/tools/install | bash 
+                        </code></pre>
+                    </div>
+                    <p>STEP 2: Run this code and login with you apexweave client area credentials when prompted</p> 
+                    <div class="code-example">
+                        <div class="code-header">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash">apexweave login </code></pre>
+                    </div>
+                    <p>STEP 3: Now run this cmd to reinstall then type-in "CONFIRM" when prompted </p>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>ReInstall WP</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash"> apexweave wp-reinstall your-domain.com </code></pre>
+                    </div>
+                </section>
+                <section id="wp-log">
+                    <h2>WordPress logs Check Erros</h2>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>ReInstall WP</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash"> apexweave wp-logs your-domain.com </code></pre>
+                    </div>
+                </section>
+                <section id="wp-logs">
+                    <h2>Stream WordPress Logs</h2>
+                    <p>exit with "ctr + c"</pp>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-bash"> apexweave wp-logs your-domain.com --follow</code></pre>
+                    </div>
+                </section>
+            </div>    
+                
+
+                <!-- ============================================ -->
+                <!-- WORDPRESS CONFIGURATION SECTION -->
+                <!-- ============================================ -->
+                <section id="wp-configuration" class="doc-section">
+                    <h2>WordPress Configuration</h2>
+                    
+                    <h3>Install Themes</h3>
+                    <ol>
+                        <li>Login to WordPress admin</li>
+                        <li>Go to <strong>Appearance → Themes</strong></li>
+                        <li>Click <strong>Add New</strong></li>
+                        <li>Search and install your theme</li>
+                    </ol>
+
+                    <h3>Install Plugins</h3>
+                    <ol>
+                        <li>Go to <strong>Plugins → Add New</strong></li>
+                        <li>Search for plugins</li>
+                        <li>Click <strong>Install Now</strong></li>
+                        <li>Activate the plugin</li>
+                    </ol>
+
+                    <h3>Recommended Plugins</h3>
+                    <ul>
+                        <li><strong>Yoast SEO</strong> - Search engine optimization</li>
+                        <li><strong>WP Super Cache</strong> - Performance optimization</li>
+                        <li><strong>Akismet</strong> - Spam protection</li>
+                        <li><strong>Wordfence</strong> - Security</li>
+                    </ul>
+
+                    <h3>Update WordPress</h3>
+                    <p>WordPress updates are automatic, but you can also update manually:</p>
+                    <ol>
+                        <li>Go to <strong>Dashboard → Updates</strong></li>
+                        <li>Click <strong>Update Now</strong></li>
+                        <li>Wait for completion</li>
+                    </ol>
+                </section>
+
+            </div>
+
+            <!-- Right Table of Contents (Optional) -->
+            <aside class="toc">
+                <h4>On This Page</h4>
+                <nav id="toc-links">
+                    <!-- Dynamically populated by JavaScript -->
+                </nav>
+            </aside>
+        </main>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="assets/js/docs.js"></script>
+</body>
+</html>
